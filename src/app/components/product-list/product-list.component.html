@@ -1,0 +1,18 @@
+<h2>Product List</h2>
+
+<div *ngIf="isLoading" class="loading">
+  Loading products...
+</div>
+
+<div *ngIf="errorMessage" class="error">
+  ❌ {{ errorMessage }}
+</div>
+
+<div class="container">
+  <div class="card" *ngFor="let p of products">
+    <img [src]="p.image" alt="Product Image">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description | slice:0:80 }}...</p>
+    <span class="price">${{ p.price }}</span>
+  </div>
+</div>
